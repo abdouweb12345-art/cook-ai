@@ -30,30 +30,43 @@ export type GenerateRecipesInput = z.infer<typeof generateRecipesInputSchema>;
 
 export const recipeIngredientSchema = z.object({
   name: z.string().trim().min(1),
-  amount: z.string().trim().min(1),
-  unit: z.string().trim().optional(),
-  owned: z.boolean().default(false),
-  optional: z.boolean().default(false),
+  amount: z
+    .union([z.string(), z.number()])
+    .transform((v) => String(v).trim())
+    .refine((v) => v.length > 0, 'amount required'),
+  unit: z
+    .string()
+    .trim()
+    .nullable()
+    .optional()
+    .transform((v) => v ?? undefined),
+  owned: z.boolean().nullable().optional().transform((v) => Boolean(v)),
+  optional: z.boolean().nullable().optional().transform((v) => Boolean(v)),
 });
 
 export const recipeSubstitutionSchema = z.object({
   missing: z.string().trim().min(1),
-  alternatives: z.array(z.string().trim().min(1)).min(1).max(4),
-  note: z.string().trim().optional(),
+  alternatives: z.array(z.string().trim().min(1)).min(1).max(6),
+  note: z
+    .string()
+    .trim()
+    .nullable()
+    .optional()
+    .transform((v) => v ?? undefined),
 });
 
 export const generatedRecipeSchema = z.object({
-  title: z.string().trim().min(2).max(140),
-  summary: z.string().trim().min(5).max(360),
-  cuisine: cuisineSchema,
-  prep_minutes: z.number().int().min(0).max(300),
-  cook_minutes: z.number().int().min(0).max(480),
-  difficulty: difficultySchema,
-  servings: z.number().int().min(1).max(20),
-  est_cost_tier: costTierSchema,
+  title: z.string().trim().min(2).max(160),
+  summary: z.string().trim().min(3).max(400),
+  cuisine: cuisineSchema.catch('algerian'),
+  prep_minutes: z.coerce.number().int().min(0).max(300),
+  cook_minutes: z.coerce.number().int().min(0).max(480),
+  difficulty: difficultySchema.catch('easy'),
+  servings: z.coerce.number().int().min(1).max(20),
+  est_cost_tier: costTierSchema.catch('low'),
   ingredients: z.array(recipeIngredientSchema).min(2).max(30),
-  steps: z.array(z.string().trim().min(3)).min(2).max(20),
-  substitutions: z.array(recipeSubstitutionSchema).max(10).default([]),
+  steps: z.array(z.string().trim().min(2)).min(2).max(25),
+  substitutions: z.array(recipeSubstitutionSchema).max(12).optional().default([]),
 });
 
 export const generateRecipesOutputSchema = z.object({

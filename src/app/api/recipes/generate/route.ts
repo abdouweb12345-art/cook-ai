@@ -6,9 +6,11 @@ import {
   generateRecipesForUser,
   QuotaExceededError,
 } from '@/lib/services/recipe-service';
+import { AIBusyError } from '@/lib/ai/providers/gemini';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
+export const maxDuration = 60;
 
 export async function POST(request: Request) {
   try {
@@ -54,6 +56,16 @@ export async function POST(request: Request) {
       return NextResponse.json(
         { error: error.message, code: 'QUOTA_EXCEEDED' },
         { status: 429 }
+      );
+    }
+
+    if (error instanceof AIBusyError) {
+      return NextResponse.json(
+        {
+          error: 'AI model is temporarily busy. Please retry in a few seconds.',
+          code: 'AI_BUSY',
+        },
+        { status: 503 }
       );
     }
 

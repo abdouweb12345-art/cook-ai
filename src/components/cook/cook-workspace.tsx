@@ -224,6 +224,14 @@ export function CookWorkspace({ supabaseReady }: CookWorkspaceProps) {
           setError(t('cook.errorAuth'));
         } else if (response.status === 429) {
           setError(t('cook.errorQuota'));
+        } else if (response.status === 503 || data?.code === 'AI_BUSY') {
+          setError(
+            locale === 'ar'
+              ? 'الذكاء الاصطناعي يشهد ضغطاً مؤقتاً الآن. انتظر بضع ثوانٍ ثم اضغط «اقترح لي وصفات» مرة أخرى.'
+              : locale === 'fr'
+                ? 'Le modèle IA est temporairement surchargé. Réessayez dans quelques secondes.'
+                : 'The AI model is temporarily busy. Please try again in a few seconds.'
+          );
         } else {
           setError(t('cook.errorGeneric'));
         }
