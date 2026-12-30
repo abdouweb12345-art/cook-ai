@@ -4,6 +4,9 @@ import { isSupabaseConfigured } from '@/lib/supabase/env';
 import { generatePlanInputSchema } from '@/lib/validators/planner';
 import { generateMealPlanWithAI } from '@/lib/ai/planner';
 
+export const runtime = 'nodejs';
+export const dynamic = 'force-dynamic';
+
 export async function POST(request: Request) {
   try {
     const body = await request.json().catch(() => null);

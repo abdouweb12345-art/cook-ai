@@ -7,6 +7,9 @@ import {
   QuotaExceededError,
 } from '@/lib/services/recipe-service';
 
+export const runtime = 'nodejs';
+export const dynamic = 'force-dynamic';
+
 export async function POST(request: Request) {
   try {
     const body = await request.json().catch(() => null);

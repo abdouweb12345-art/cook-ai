@@ -9,7 +9,7 @@ import { OpenAICompatibleProvider } from './providers/openai-compatible';
  * ensuring $0 development and preventing crashes.
  */
 export function getAIProvider(): AIProvider {
-  const providerName = (process.env.AI_PROVIDER ?? 'mock').toLowerCase();
+  const providerName = (process.env.AI_PROVIDER ?? 'mock').trim().toLowerCase();
   const apiKey = process.env.AI_API_KEY?.trim();
   const model = process.env.AI_MODEL?.trim();
 

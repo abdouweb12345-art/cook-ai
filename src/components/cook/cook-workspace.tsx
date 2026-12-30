@@ -559,6 +559,15 @@ export function CookWorkspace({ supabaseReady }: CookWorkspaceProps) {
             </div>
           )}
 
+          {meta && meta.provider !== 'mock' && !meta.cacheHit && (
+            <div className="inline-flex items-center gap-2 rounded-full border border-olive/25 bg-olive-soft px-3.5 py-1.5 text-xs font-semibold text-olive">
+              <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>
+                {meta.provider === 'gemini' ? 'Gemini Live' : meta.provider}
+              </span>
+            </div>
+          )}
+
           {meta?.cacheHit && (
             <div className="rounded-2xl border border-border-warm bg-surface px-4 py-2.5 text-xs font-medium text-olive">
               {t('cook.cacheHit')}
