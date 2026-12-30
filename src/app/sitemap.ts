@@ -1,6 +1,8 @@
 import type { MetadataRoute } from 'next';
 
-const BASE_URL = process.env.NEXT_PUBLIC_APP_URL ?? 'http://localhost:3000';
+const BASE_URL = (
+  process.env.NEXT_PUBLIC_APP_URL ?? 'http://localhost:3000'
+).replace(/\/+$/, '');
 const LOCALES = ['ar', 'fr', 'en'];
 const ROUTES = ['', '/cook', '/pantry', '/cookbook', '/planner', '/book'];
 

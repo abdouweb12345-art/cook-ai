@@ -74,17 +74,19 @@
   }
 }
 
-.paper-grain {
-  background-image: radial-gradient(
-    rgba(62, 92, 69, 0.045) 1px,
-    transparent 0
-  );
-  background-size: 22px 22px;
-}
+@layer components {
+  .paper-grain {
+    background-image: radial-gradient(
+      rgba(62, 92, 69, 0.045) 1px,
+      transparent 0
+    );
+    background-size: 22px 22px;
+  }
 
-.card-editorial {
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-border-warm);
-  border-radius: var(--radius-card);
-  box-shadow: var(--shadow-soft);
+  .card-editorial {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border-warm);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-soft);
+  }
 }

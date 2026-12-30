@@ -344,7 +344,7 @@ export function PantryWorkspace({ supabaseReady }: PantryWorkspaceProps) {
         </div>
       </div>
 
-      {usingLocal && (
+      {!supabaseReady && usingLocal && (
         <div className="flex items-start gap-2.5 rounded-2xl border border-olive/20 bg-olive-soft/55 px-4 py-3 text-xs leading-relaxed text-ink">
           <Info className="mt-0.5 h-4 w-4 shrink-0 text-olive" aria-hidden="true" />
           <span>{t('pantry.localModeNote')}</span>
@@ -409,7 +409,7 @@ export function PantryWorkspace({ supabaseReady }: PantryWorkspaceProps) {
 
           <div className="space-y-1">
             <label htmlFor="pantry-qty" className="text-xs font-semibold text-ink-muted">
-              {t('pantry.quantityLabel')}
+              {t('pantry.quantityLabel')} / {t('pantry.unitLabel')}
             </label>
             <div className="flex gap-1.5">
               <input

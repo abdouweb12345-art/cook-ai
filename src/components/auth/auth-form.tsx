@@ -143,7 +143,6 @@ export function AuthForm({ mode, supabaseReady }: AuthFormProps) {
           <input
             id="password"
             type="password"
-            dir="ltr"
             minLength={8}
             value={password}
             onChange={(e) => setPassword(e.target.value)}

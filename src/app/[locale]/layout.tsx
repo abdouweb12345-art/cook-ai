@@ -25,7 +25,9 @@ export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
 
-const BASE_URL = process.env.NEXT_PUBLIC_APP_URL ?? 'http://localhost:3000';
+const BASE_URL = (
+  process.env.NEXT_PUBLIC_APP_URL ?? 'http://localhost:3000'
+).replace(/\/+$/, '');
 
 const META_BY_LOCALE: Record<string, { title: string; description: string }> = {
   ar: {
